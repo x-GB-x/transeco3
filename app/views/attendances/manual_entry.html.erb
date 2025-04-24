@@ -1,0 +1,28 @@
+<!-- app/views/attendances/manual_entry.html.erb -->
+<div class="container">
+  <h1>Entrada Manual</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">Digite o ID do Aluno</h5>
+
+      <%= form_with url: attendances_path, local: true do |f| %>
+        <div class="form-group">
+          <%= f.label :user_id, "ID do Aluno" %>
+          <%= f.text_field :user_id, class: "form-control", placeholder: "Ex: ABC123" %>
+        </div>
+
+        <%= f.hidden_field :route_id, value: params[:route_id] %>
+
+        <div class="form-group mt-3">
+          <%= f.submit "Registrar Presença", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <a href="<%= scan_attendances_path(route_id: params[:route_id]) %>" class="btn btn-secondary">Escanear QR Code</a>
+    <a href="<%= route_path(params[:route_id]) %>" class="btn btn-primary">Voltar para Rota</a>
+  </div>
+</div>

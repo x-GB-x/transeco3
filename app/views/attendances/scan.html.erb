@@ -1,0 +1,65 @@
+<!-- app/views/attendances/scan.html.erb -->
+<div class="container">
+  <h1>Escanear QR Code</h1>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div id="reader"></div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Informações</h5>
+          <div id="scan-result">
+            <p>Aguardando leitura do QR Code...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <a href="<%= manual_entry_attendances_path(route_id: params[:route_id]) %>" class="btn btn-secondary">Entrada Manual</a>
+    <a href="<%= route_path(params[:route_id]) %>" class="btn btn-primary">Voltar para Rota</a>
+  </div>
+</div>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var html5QrcodeScanner = new Html5QrcodeScanner(
+    "reader", { fps: 10, qrbox: 250 });
+
+  function onScanSuccess(qrCodeMessage) {
+    // Mostrar o código escaneado
+    document.getElementById('scan-result').innerHTML = '<p>QR Code detectado!</p>';
+
+    // Enviar o código para o servidor
+    fetch('<%= attendances_path %>', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+      },
+      body: JSON.stringify({
+        qr_code: qrCodeMessage,
+        route_id: <%= params[:route_id] %>,
+        latitude: null,
+        longitude: null
+      })
+    }).then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          document.getElementById('scan-result').innerHTML =
+            '<div class="alert alert-success">Presença registrada para ' + data.user_name + '</div>';
+        } else {
+          document.getElementById('scan-result').innerHTML =
+            '<div class="alert alert-danger">Erro: ' + data.error + '</div>';
+        }
+      });
+  }
+
+  html5QrcodeScanner.render(onScanSuccess);
+});
+</script>

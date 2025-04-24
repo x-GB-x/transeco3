@@ -1,0 +1,27 @@
+<h1>Editar Rota</h1>
+
+<%= form_with(model: @route, local: true) do |form| %>
+  <div class="field">
+    <%= form.label :name, "Nome da Rota" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= form.label :date, "Data" %>
+    <%= form.date_field :date %>
+  </div>
+
+  <div class="field">
+    <%= form.label :driver_id, "Motorista" %>
+    <%= form.collection_select :driver_id, Driver.all, :id, :name %>
+  </div>
+
+  <div class="field">
+    <%= form.label :vehicle_id, "Veículo" %>
+    <%= form.collection_select :vehicle_id, Vehicle.all, :id, :model %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "Atualizar Rota", class: "btn btn-primary" %>
+  </div>
+<% end %>

@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  route: one
+  date: 2025-04-24
+  time: 2025-04-24 13:27:51
+  latitude: 9.99
+  longitude: 9.99
+
+two:
+  user: two
+  route: two
+  date: 2025-04-24
+  time: 2025-04-24 13:27:51
+  latitude: 9.99
+  longitude: 9.99

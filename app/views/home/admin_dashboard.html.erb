@@ -1,0 +1,71 @@
+<!-- app/views/home/admin_dashboard.html.erb -->
+<div class="container">
+  <h1>Painel Administrativo</h1>
+
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Usuários</h5>
+          <p class="card-text">Gerenciar alunos e motoristas</p>
+          <a href="<%= admin_users_path %>" class="btn btn-primary">Gerenciar Usuários</a>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Veículos</h5>
+          <p class="card-text">Gerenciar frota</p>
+          <a href="<%= vehicles_path %>" class="btn btn-primary">Acessar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Rotas</h5>
+          <p class="card-text">Gerenciar rotas de transporte</p>
+          <a href="<%= routes_path %>" class="btn btn-primary">Acessar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <h2>Rotas de Hoje</h2>
+    <% today_routes = @routes.where(date: Date.today) %>
+    <% if today_routes.empty? %>
+      <p>Não há rotas programadas para hoje.</p>
+    <% else %>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Motorista</th>
+              <th>Veículo</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% today_routes.each do |route| %>
+              <tr>
+                <td><%= route.name %></td>
+                <td><%= route.driver&.name || 'Não atribuído' %></td>
+                <td><%= route.vehicle&.plate || 'Não atribuído' %></td>
+                <td>
+                  <a href="<%= route_path(route) %>" class="btn btn-sm btn-info">Ver</a>
+                  <a href="<%= edit_route_path(route) %>" class="btn btn-sm btn-warning">Editar</a>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </div>
+</div>

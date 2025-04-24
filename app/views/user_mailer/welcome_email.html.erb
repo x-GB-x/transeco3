@@ -1,0 +1,20 @@
+# app/views/user_mailer/welcome_email.html.erb
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Bem-vindo ao Sistema de Transporte Escolar, <%= @user.name %>!</h1>
+    <p>
+      Sua conta foi criada com sucesso. Seu nome de usuário é: <%= @user.email %>.<br>
+    </p>
+    <p>
+      Para acessar o sistema, basta clicar no link: <a href="<%= @url %>">Entrar no Sistema</a>.
+    </p>
+    <p>
+      Seu código QR para embarque está disponível no aplicativo após o login.
+    </p>
+    <p>Obrigado por utilizar nosso sistema!</p>
+  </body>
+</html>

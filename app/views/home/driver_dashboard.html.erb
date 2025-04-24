@@ -1,0 +1,27 @@
+<!-- app/views/home/driver_dashboard.html.erb -->
+<div class="container">
+  <h1>Painel do Motorista</h1>
+
+  <div class="routes-section">
+    <h2>Suas Rotas</h2>
+    <% if @routes.empty? %>
+      <p>Você não possui rotas atribuídas.</p>
+    <% else %>
+      <div class="routes-list">
+        <% @routes.each do |route| %>
+          <div class="route-card">
+            <h3><%= route.name %></h3>
+            <p>Data: <%= route.date.strftime('%d/%m/%Y') %></p>
+            <p>Pontos de parada: <%= route.route_points.count %></p>
+            <a href="<%= route_path(route) %>" class="btn btn-primary">Ver Detalhes</a>
+            <a href="<%= route_attendances_path(route) %>" class="btn btn-success">Registrar Presenças</a>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-4">
+    <a href="<%= new_route_path %>" class="btn btn-primary">Criar Nova Rota</a>
+  </div>
+</div>

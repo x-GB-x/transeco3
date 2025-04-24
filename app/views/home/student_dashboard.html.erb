@@ -1,0 +1,29 @@
+<!-- app/views/home/student_dashboard.html.erb -->
+<div class="container">
+  <h1>Painel do Aluno</h1>
+
+  <div class="qr-code-section">
+    <h2>Seu QR Code</h2>
+    <div id="qr-code-display">
+      <img src="<%= "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=#{current_user.qr_code}" %>" alt="QR Code">
+    </div>
+    <p>ID do Aluno: <strong><%= current_user.user_id %></strong></p>
+  </div>
+
+  <div class="routes-section">
+    <h2>Rotas de Hoje</h2>
+    <% if @routes.empty? %>
+      <p>Não há rotas programadas para hoje.</p>
+    <% else %>
+      <div class="routes-list">
+        <% @routes.each do |route| %>
+          <div class="route-card">
+            <h3><%= route.name %></h3>
+            <p>Horário de início: <%= route.route_points.order(:stop_time).first&.stop_time&.strftime('%H:%M') || 'Não definido' %></p>
+            <a href="<%= route_path(route) %>" class="btn btn-primary">Ver Detalhes</a>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

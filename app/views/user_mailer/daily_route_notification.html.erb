@@ -1,0 +1,27 @@
+# app/views/user_mailer/daily_route_notification.html.erb
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Olá, <%= @user.name %>!</h1>
+    <p>
+      Aqui estão as informações sobre sua rota de transporte escolar para hoje:
+    </p>
+    <ul>
+      <li><strong>Rota:</strong> <%= @route.name %></li>
+      <li><strong>Motorista:</strong> <%= @route.driver&.name || 'Não definido' %></li>
+      <li><strong>Veículo:</strong> <%= @route.vehicle&.model || 'Não definido' %> (<%= @route.vehicle&.plate || 'N/A' %>)</li>
+      <li><strong>Primeira parada:</strong> <%= @first_stop&.description || 'Não definido' %></li>
+      <li><strong>Horário:</strong> <%= @first_stop&.stop_time&.strftime('%H:%M') || 'Não definido' %></li>
+    </ul>
+    <p>
+      Seu QR Code para embarque está anexado a este email. Lembre-se de mostrá-lo ao entrar no veículo.
+    </p>
+    <p>
+      Para verificar todas as paradas e acompanhar o veículo em tempo real, acesse o sistema <a href="<%= root_url %>">clicando aqui</a>.
+    </p>
+    <p>Tenha um ótimo dia!</p>
+  </body>
+</html>
